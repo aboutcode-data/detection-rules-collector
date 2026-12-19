@@ -6,11 +6,13 @@
                 "status": "test",
                 "author": "Florian Roth (Nextron Systems)",
                 "date": "2017-02-28",
-                "title": "Apache Segmentation Fault",
+                "title": "Apache Worker Child Segmentation Fault",
                 "id": "1da8ce0b-855d-4004-8860-7d64d42063b1"
             },
-            "rule_text": "title: Apache Segmentation Fault\nid: 1da8ce0b-855d-4004-8860-7d64d42063b1\nstatus: test\ndescription: Detects a segmentation fault error message caused by a crashing apache\n  worker process\nreferences:\n- https://web.archive.org/web/20080513101652/http://www.securityfocus.com/infocus/1633\nauthor: Florian Roth (Nextron Systems)\ndate: 2017-02-28\nmodified: 2021-11-27\ntags:\n- attack.impact\n- attack.t1499.004\nlogsource:\n  service: apache\n  definition: 'Requirements: Must be able to collect the error.log file'\ndetection:\n  keywords:\n  - exit signal Segmentation Fault\n  condition: keywords\nfalsepositives:\n- Unknown\nlevel: high\n",
-            "vulnerabilities": []
+            "rule_text": "title: Apache Worker Child Segmentation Fault\nid: 1da8ce0b-855d-4004-8860-7d64d42063b1\nstatus: test\ndescription: 'Detects an Apache worker process crashing with a segmentation fault.\n  While this can\n\n  indicate a legitimate PHP or Apache module crash, it has also been observed as the\n  only\n\n  visible artifact during exploitation of memory corruption vulnerabilities such as\n\n  CVE-2026-109618/9 (php2shell), where no corresponding PHP error log entry is written.\n\n  '\nreferences:\n- https://jackalsyn.com/posts/php-up-2026.html\n- https://github.com/ikow/php2shell-poc\n- https://web.archive.org/web/20080513101652/http://www.securityfocus.com/infocus/1633\nauthor: Florian Roth (Nextron Systems)\ndate: 2017-02-28\nmodified: 2026-12-19\ntags:\n- attack.initial-access\n- attack.impact\n- attack.t1190\n- attack.t1499.004\n- cve.2026-109618\n- cve.2026-109619\nlogsource:\n  service: apache\n  definition: \"Requirements:\\n    Apache error log ingestion required.\\n    Default\\\n    \\ paths:\\n        - /var/log/apache2/error.log (Debian/Ubuntu)\\n        - /var/log/httpd/error_log\\\n    \\ (RHEL/CentOS).\\n\"\ndetection:\n  keywords:\n  - exit signal Segmentation fault\n  condition: keywords\nfalsepositives:\n- Legitimate PHP or Apache module crashes unrelated to exploitation (e.g. PHP extension\n  bugs)\nlevel: high\n",
+            "vulnerabilities": [
+                "CVE-2026-109618"
+            ]
         }
     ]
 }

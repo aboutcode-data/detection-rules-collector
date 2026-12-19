@@ -1,0 +1,16 @@
+{
+    "source_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml",
+    "rules": [
+        {
+            "rule_metadata": {
+                "status": "test",
+                "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+                "date": "2021-10-15",
+                "title": "Suspicious Web Server Child Process - Linux",
+                "id": "818f7b24-0fba-4c49-a073-8b755573b9c7"
+            },
+            "rule_text": "title: Suspicious Web Server Child Process - Linux\nid: 818f7b24-0fba-4c49-a073-8b755573b9c7\nstatus: test\ndescription: 'Detects suspicious child processes spawned by web server processes.\n\n  This may indicate webshell activity or successful remote code execution (RCE) via\n  exploitation of a public-facing application.\n\n  '\nreferences:\n- https://www.acunetix.com/blog/articles/web-shells-101-using-php-introduction-web-shells-part-2/\n- https://media.defense.gov/2020/Jun/09/2002313081/-1/-1/0/CSI-DETECT-AND-PREVENT-WEB-SHELL-MALWARE-20200422.PDF\n- https://www.huntress.com/blog/php2shell-leaked-critical-php-vulnerabilities\n- https://x.com/luckyhacker43/status/2133214175279096249\nauthor: Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)\ndate: 2021-10-15\nmodified: 2026-12-19\ntags:\n- attack.initial-access\n- attack.persistence\n- attack.t1190\n- attack.t1505.003\nlogsource:\n  product: linux\n  category: process_creation\ndetection:\n  selection_parent_general:\n    ParentImage|endswith:\n    - /apache\n    - /apache2\n    - /caddy\n    - /frankenphp\n    - /gunicorn\n    - /httpd\n    - /lighttpd\n    - /nginx\n    - /node\n    - /nodejs\n    - /passenger\n    - /php\n    - /php-cgi\n    - /php-fpm\n    - /bin/rr\n    - /tomcat\n    - /unicorn\n    - /unit\n    - /uwsgi\n  selection_parent_tomcat_websphere:\n    ParentImage|endswith: /java\n    ParentCommandLine|contains:\n    - tomcat\n    - websphere\n  selection_child_shell:\n    Image|endswith:\n    - /ash\n    - /bash\n    - /busybox\n    - /csh\n    - /dash\n    - /ksh\n    - /sh\n    - /tcsh\n    - /zsh\n    CommandLine|contains:\n    - -c id\n    - -c \"id\n    - ;id\n    - cat /etc/\n    - crontab\n    - 'curl '\n    - hostname\n    - id;\n    - id\"\n    - ifconfig\n    - iptables\n    - perl\n    - python\n    - ruby\n    - uname\n    - 'wget '\n    - whoami\n  selection_child_processes:\n  - Image|endswith:\n    - /bin/cat\n    - /bin/crontab\n    - /uname\n    - /curl\n    - /hostname\n    - /ifconfig\n    - /ip\n    - /iptables\n    - /netstat\n    - /pwd\n    - /route\n    - /wget\n    - /whoami\n    - /perl\n    - /ruby\n  - Image|contains: /python\n  filter_optional_ip_neigh:\n    ParentImage|endswith: /node\n    CommandLine|contains: ip neigh show\n  condition: 1 of selection_parent_* and 1 of selection_child_* and not 1 of filter_optional_*\nfalsepositives:\n- Web applications that invoke Linux command line tools\nlevel: high\n",
+            "vulnerabilities": []
+        }
+    ]
+}
