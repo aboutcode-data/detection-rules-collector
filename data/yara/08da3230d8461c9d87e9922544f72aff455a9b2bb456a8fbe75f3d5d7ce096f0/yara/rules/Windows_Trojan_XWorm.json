@@ -60,6 +60,66 @@
             },
             "rule_text": "rule Windows_Trojan_XWorm_7078e1c8\n{\n\tmeta:\n\t\tauthor = \"Elastic Security\"\n\t\tid = \"7078e1c8-2f18-4116-8c55-e47b8e948ed7\"\n\t\tfingerprint = \"23304deeddcf211b7b9abc1446d8975a3ef4713e60d0363a1e1d6d69a9e5b514\"\n\t\tcreation_date = \"2024-10-10\"\n\t\tlast_modified = \"2024-10-24\"\n\t\tthreat_name = \"Windows.Trojan.XWorm\"\n\t\treference_sample = \"034c8a18c15521069af36595357d9c8413a33544af8d3ea5f0ac7d471841e0ec\"\n\t\tseverity = 50\n\t\tarch_context = \"x86, arm64\"\n\t\tscan_context = \"file, memory\"\n\t\tlicense = \"Elastic License v2\"\n\t\tos = \"windows\"\n\n\tstrings:\n\t\t$a1 = { 28 00 00 0A 72 5D 01 00 70 17 6F 29 00 00 0A 7E 21 00 00 04 28 2A 00 00 0A 09 6F 2B 00 00 0A 09 28 2C 00 00 0A 2C 0F 09 73 2D 00 00 0A 13 04 11 04 6F 2E 00 00 0A 20 E8 03 00 00 28 1F 00 00 0A }\n\n\tcondition:\n\t\tall of them\n}\n",
             "vulnerabilities": []
+        },
+        {
+            "rule_metadata": {
+                "name": "Windows_Trojan_XWorm_0af26e5a",
+                "tags": [],
+                "author": "Elastic Security",
+                "id": "0af26e5a-ca7f-44b6-97a3-d148ed23c590",
+                "fingerprint": "192903e5f953040bc6ccf691868e0c43c0e57e841ee22dc42c0956864e386be9",
+                "creation_date": "2026-12-16",
+                "last_modified": "2026-12-28",
+                "threat_name": "Windows.Trojan.XWorm",
+                "reference_sample": "033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d",
+                "severity": 100,
+                "arch_context": "x86",
+                "scan_context": "file, memory",
+                "license": "Elastic License v2",
+                "os": "windows"
+            },
+            "rule_text": "rule Windows_Trojan_XWorm_0af26e5a\n{\n\tmeta:\n\t\tauthor = \"Elastic Security\"\n\t\tid = \"0af26e5a-ca7f-44b6-97a3-d148ed23c590\"\n\t\tfingerprint = \"192903e5f953040bc6ccf691868e0c43c0e57e841ee22dc42c0956864e386be9\"\n\t\tcreation_date = \"2026-12-16\"\n\t\tlast_modified = \"2026-12-28\"\n\t\tthreat_name = \"Windows.Trojan.XWorm\"\n\t\treference_sample = \"033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d\"\n\t\tseverity = 100\n\t\tarch_context = \"x86\"\n\t\tscan_context = \"file, memory\"\n\t\tlicense = \"Elastic License v2\"\n\t\tos = \"windows\"\n\n\tstrings:\n\t\t$anchor_error = \"Err HWID\" wide fullword\n\t\t$anchor_plugin = \"savePlugin\" wide fullword\n\t\t$protocol_chat = \"Xchat\" wide fullword\n\t\t$protocol_offline = \"OfflineGet\" wide fullword\n\t\t$protocol_url = \"Urlhide\" wide fullword\n\t\t$protocol_uac = \"UACFunc\" ascii wide fullword\n\n\tcondition:\n\t\tall of ( $anchor_* ) and ( ( $protocol_chat and $protocol_offline ) or ( $protocol_url and $protocol_uac ) )\n}\n",
+            "vulnerabilities": []
+        },
+        {
+            "rule_metadata": {
+                "name": "Windows_Trojan_XWorm_2eea70dd",
+                "tags": [],
+                "author": "Elastic Security",
+                "id": "2eea70dd-3110-45d3-b53f-6b6dcb79aada",
+                "fingerprint": "2739b1245f243512301e54df07596a7d3ef9e82969351ff3cf844f63a4dcc75c",
+                "creation_date": "2026-12-16",
+                "last_modified": "2026-12-28",
+                "threat_name": "Windows.Trojan.XWorm",
+                "reference_sample": "033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d",
+                "severity": 100,
+                "arch_context": "x86",
+                "scan_context": "file, memory",
+                "license": "Elastic License v2",
+                "os": "windows"
+            },
+            "rule_text": "rule Windows_Trojan_XWorm_2eea70dd\n{\n\tmeta:\n\t\tauthor = \"Elastic Security\"\n\t\tid = \"2eea70dd-3110-45d3-b53f-6b6dcb79aada\"\n\t\tfingerprint = \"2739b1245f243512301e54df07596a7d3ef9e82969351ff3cf844f63a4dcc75c\"\n\t\tcreation_date = \"2026-12-16\"\n\t\tlast_modified = \"2026-12-28\"\n\t\tthreat_name = \"Windows.Trojan.XWorm\"\n\t\treference_sample = \"033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d\"\n\t\tseverity = 100\n\t\tarch_context = \"x86\"\n\t\tscan_context = \"file, memory\"\n\t\tlicense = \"Elastic License v2\"\n\t\tos = \"windows\"\n\n\tstrings:\n\t\t$chat = \"Xchat\" wide fullword\n\t\t$offline_get = \"OfflineGet\" wide fullword\n\t\t$offline_keylogger = \"OfflineKeylogger\" wide fullword\n\t\t$url = \"Urlhide\" wide fullword\n\t\t$uac = \"UACFunc\" ascii wide fullword\n\n\tcondition:\n\t\t$chat and $url and $uac and ( $offline_get or $offline_keylogger )\n}\n",
+            "vulnerabilities": []
+        },
+        {
+            "rule_metadata": {
+                "name": "Windows_Trojan_XWorm_041f28c2",
+                "tags": [],
+                "author": "Elastic Security",
+                "id": "041f28c2-5683-412a-983c-1ceb9a8e1353",
+                "fingerprint": "05f7ae84eb29a57e55f95ff2814c98254a7f107e55428b063f3b11ec51b60678",
+                "creation_date": "2026-12-16",
+                "last_modified": "2026-12-28",
+                "threat_name": "Windows.Trojan.XWorm",
+                "reference_sample": "033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d",
+                "severity": 100,
+                "arch_context": "x86",
+                "scan_context": "file, memory",
+                "license": "Elastic License v2",
+                "os": "windows"
+            },
+            "rule_text": "rule Windows_Trojan_XWorm_041f28c2\n{\n\tmeta:\n\t\tauthor = \"Elastic Security\"\n\t\tid = \"041f28c2-5683-412a-983c-1ceb9a8e1353\"\n\t\tfingerprint = \"05f7ae84eb29a57e55f95ff2814c98254a7f107e55428b063f3b11ec51b60678\"\n\t\tcreation_date = \"2026-12-16\"\n\t\tlast_modified = \"2026-12-28\"\n\t\tthreat_name = \"Windows.Trojan.XWorm\"\n\t\treference_sample = \"033ce1aeffbcb404c1f92886640573cd12440e5d03b96e3e1511eadbf857988d\"\n\t\tseverity = 100\n\t\tarch_context = \"x86\"\n\t\tscan_context = \"file, memory\"\n\t\tlicense = \"Elastic License v2\"\n\t\tos = \"windows\"\n\n\tstrings:\n\t\t$offline = \"OfflineKeylogger Not Enabled\" wide fullword\n\t\t$plugins = \"Plugins Removed!\" wide fullword\n\t\t$plugin_error = \"Plugin Error!\" wide fullword\n\t\t$hwid_error = \"Err HWID\" wide fullword\n\n\tcondition:\n\t\tall of them\n}\n",
+            "vulnerabilities": []
         }
     ]
 }
